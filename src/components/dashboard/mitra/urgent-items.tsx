@@ -1,57 +1,110 @@
-import { Edit2 } from 'lucide-react'
+import { motion } from 'motion/react'
+import { fadeUp } from '@/lib/motion'
+import { Link } from 'react-router-dom'
+import { Timer, Leaf } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+const URGENT_ITEMS = [
+  {
+    id: 1,
+    name: 'Roti Sourdough Gandum',
+    expiresIn: '45m',
+    urgent: true,
+    imgSrc: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=200&q=80&auto=format&fit=crop',
+  },
+  {
+    id: 2,
+    name: 'Salad Quinoa Mangkuk',
+    expiresIn: '1j 20m',
+    urgent: false,
+    imgSrc: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&q=80&auto=format&fit=crop',
+  },
+  {
+    id: 3,
+    name: 'Kantong Buah Segar',
+    expiresIn: '2j 05m',
+    urgent: false,
+    imgSrc: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=200&q=80&auto=format&fit=crop',
+  },
+  {
+    id: 4,
+    name: 'Croissant Mentega',
+    expiresIn: '3j 10m',
+    urgent: false,
+    imgSrc: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=200&q=80&auto=format&fit=crop',
+  },
+]
 
 export function UrgentItems() {
-  const items = [
-    {
-      id: 1,
-      name: 'Artisan Sourdough',
-      expiresIn: '45m',
-      imgSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAzVyoXnnub8iREvc5O507BCqCui3kk-uThCfO7KUsouEJgEOKghcD2bhFcDNH_iojyErqCFuhpKDDbCP_yQ7EPlA9Z0IvijRnS3-UtqYa6zgtR6uj_YQzvQw63VnV5_q-OD3eUYF4hIY2pr2qzBlCNgvjGD0DeFtrvPOTrO8UaQiintuulGQEpobdTiNOA8L2U_2IsJvbicG5O0Cj_nJ0QmCCVmdteA8A-uu58whM_i25T3GA1fAsz9UZJK7kpI9Kcx-6tEDILdDwj',
-      alt: 'Artisan Sourdough'
-    },
-    {
-      id: 2,
-      name: 'Quinoa Salad Bowl',
-      expiresIn: '1h 20m',
-      imgSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAhbsvg0N3NeBUQM6mkZy57iPvC2Umb-xNWxRSfAdd_fjTQSCcxOO-MilYXqytWnGTSMvA5liGcfxTCh1NFuxyL_yAQw2kPYdCiunUyRYA_5zgygl_QZJY2jPbq74WJO48RkrCHLLY7I9ixIljhQkAbFMg5SLPLZP5weCaiVFKw5Fpw-LZwJ-Zl5tGzE6M-ZUkB3mogOwEnQueVB7d0aupFvyhEpP2oJuM58QshVTQfMXxqcYO5tn4W4_nRL94lls3rQkSWQ_hzJHg2',
-      alt: 'Quinoa Salad Bowl'
-    },
-    {
-      id: 3,
-      name: 'Organic Fruit Bag',
-      expiresIn: '2h 05m',
-      imgSrc: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB0FspFb5z54F_JG_9zJikMB-m2HnNURs67LDRkP8JGZud-yziuIwNb4EsHia6anY4QkrU3Sd899VuQZks_zAXBgQk2hS8Q_eArrGoPOi6JAXDzrFUbWIbHSz6mmPa0MhTBCcAm-9SIZzazlb-ty4O_W4WlI-oz2THIMRk0SBaFGmYMG9JAUFFtFptrPptWWQEHia_eAeBTpwWwJbEf2xg0iSt2QTlRRaowk4aYBD-lNZlZRKLZCIPf5e4q2I5cjgzVw2WaQOsivnH0',
-      alt: 'Organic Fruit Bag'
-    }
-  ]
-
   return (
-    <section className="bg-white p-6 rounded-xl shadow-level-1 h-full">
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="font-h3 text-2xl">Item Mendesak</h3>
-        <span className="text-caption text-error font-bold px-2 py-0.5 bg-error-container/20 rounded">
-          Perlu Tindakan
-        </span>
+    <motion.section variants={fadeUp} className="mb-3">
+      <div className="flex items-center justify-between mb-2.5">
+        <h3 className="text-[13px] font-black text-[#2D3748]">Item Mendesak</h3>
+        <Link
+          to="/dashboard/mitra/food"
+          className="text-[11px] font-semibold text-[#00A36C] hover:underline"
+        >
+          Lihat Semua →
+        </Link>
       </div>
-      <div className="space-y-4">
-        {items.map((item) => (
-          <div key={item.id} className="flex items-center gap-4 p-3 rounded-lg hover:bg-surface-container-low transition-colors group">
-            <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0">
-              <img className="w-full h-full object-cover" alt={item.alt} src={item.imgSrc} />
+
+      {/* Horizontal scroll carousel */}
+      <div className="flex gap-2.5 overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none">
+        {URGENT_ITEMS.map(item => (
+          <div
+            key={item.id}
+            className="shrink-0 w-[90px] flex flex-col rounded-2xl overflow-hidden border border-[#EAEAEA] bg-white relative"
+          >
+            {/* Square image with floating pill badge */}
+            <div className="w-full aspect-square overflow-hidden relative bg-zinc-100">
+              <img
+                src={item.imgSrc}
+                alt={item.name}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  const fallback = e.currentTarget.parentNode?.querySelector('.fallback-container');
+                  if (fallback) fallback.classList.remove('hidden');
+                }}
+              />
+              <div className="fallback-container hidden absolute inset-0 bg-zinc-100 flex items-center justify-center text-zinc-400">
+                <Leaf className="w-5 h-5 text-zinc-300" />
+              </div>
+
+              {/* Subtle dark gradient at bottom for legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
+
+              {/* Floating pill badge — bottom-left, glassmorphism */}
+              <div
+                className={cn(
+                  "absolute bottom-1.5 left-1.5 flex items-center gap-0.5 px-1.5 py-[3px] rounded-full shadow-md",
+                  "backdrop-blur-md bg-white/80 border border-white/60"
+                )}
+              >
+                <Timer
+                  className={cn(
+                    "w-2.5 h-2.5 shrink-0",
+                    item.urgent ? "text-[#C05621]" : "text-[#B45309]"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "text-[9px] font-black leading-none",
+                    item.urgent ? "text-[#C05621]" : "text-[#B45309]"
+                  )}
+                >
+                  {item.expiresIn}
+                </span>
+              </div>
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-label-md text-on-background truncate">{item.name}</p>
-              <p className="text-caption text-secondary font-bold">Kedaluwarsa dalam {item.expiresIn}</p>
-            </div>
-            <button className="p-2 text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-              <Edit2 className="w-5 h-5" />
-            </button>
+
+            {/* Item name */}
+            <p className="text-[9px] font-bold text-[#2D3748] px-2 pt-2 pb-2.5 leading-tight line-clamp-2">
+              {item.name}
+            </p>
           </div>
         ))}
       </div>
-      <button className="w-full mt-6 py-2 text-primary font-label-md hover:bg-primary/5 rounded-lg transition-all">
-        Lihat Semua Inventaris
-      </button>
-    </section>
+    </motion.section>
   )
 }

@@ -1,20 +1,14 @@
 import React from 'react'
 import { 
   LayoutDashboard, 
-  Package, 
-  Plus, 
-  LineChart, 
   User,
-  Home,
-  List,
-  HeartHandshake,
+  Plus,
+  Store,
   History,
   ShoppingBag,
-  Store,
-  Leaf,
-  MapPin,
   Wallet,
-  Ticket
+  Ticket,
+  Settings
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
@@ -29,10 +23,10 @@ export function MobileNav({ variant = 'mitra' }: MobileNavProps) {
   const path = location.pathname
 
   const profileLinks = [
-    { name: 'Beranda', icon: LayoutDashboard, path: '/dashboard/profile' },
+    { name: 'Profil', icon: User, path: '/dashboard/profile' },
     { name: 'Toko', icon: Store, path: '/dashboard/profile/store' },
-    { name: 'Lokasi', icon: MapPin, path: '/dashboard/profile/addresses' },
     { name: 'Dompet', icon: Wallet, path: '/dashboard/profile/wallet' },
+    { name: 'Pengaturan', icon: Settings, path: '/dashboard/profile/settings' },
   ]
 
   const mitraLinks = [
@@ -45,32 +39,34 @@ export function MobileNav({ variant = 'mitra' }: MobileNavProps) {
   const links = isProfile ? profileLinks : mitraLinks
 
   return (
-    <nav className={cn(
-      "fixed bottom-0 left-0 w-full z-50 flex items-center justify-around",
-      isProfile 
-        ? "lg:hidden px-4 pb-safe pt-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-gray-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] rounded-t-2xl"
-        : "h-16 bg-white/80 backdrop-blur-md border-t border-zinc-100 md:hidden px-6"
-    )}>
+    <nav className="fixed bottom-0 left-0 w-full z-40 flex items-center justify-around h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-t border-zinc-100 dark:border-zinc-800 lg:hidden px-4 shadow-[0_-4px_24px_rgba(0,0,0,0.04)] select-none">
       {links.map((link, index) => {
         const isActive = path === link.path
-        // Insert the Add button in the middle for Mitra
+        
+        // Insert the Add button in the middle for Mitra page
         if (!isProfile && index === 2) {
           return (
             <React.Fragment key="add-button-group">
-              <div className="-mt-8 mx-2 relative z-10 flex-shrink-0">
-                <Link to="/dashboard/mitra/new-listing" className="w-12 h-12 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+              <div className="-mt-8 mx-1 relative z-10 flex-shrink-0">
+                <Link 
+                  to="/dashboard/mitra/new-listing" 
+                  className="w-12 h-12 bg-[#00A36C] hover:bg-[#00A36C]/90 text-white rounded-full shadow-lg shadow-emerald-600/20 flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  title="Tambah Produk Baru"
+                >
                   <Plus className="w-6 h-6" />
                 </Link>
               </div>
               <Link 
                 to={link.path}
                 className={cn(
-                  "flex flex-col items-center justify-center py-1", 
-                  isActive ? "text-primary gap-1" : "text-zinc-400 gap-1"
+                  "flex flex-col items-center justify-center py-1 transition-all cursor-pointer", 
+                  isActive ? "text-[#00A36C] scale-105" : "text-zinc-400 hover:text-zinc-600"
                 )}
               >
-                <link.icon className="w-6 h-6" />
-                <span className={cn("font-epilogue text-[10px] mt-1", isActive ? "font-bold" : "")}>{link.name}</span>
+                <link.icon className="w-5 h-5" />
+                <span className={cn("font-epilogue text-[10px] mt-1 tracking-tight", isActive ? "font-bold" : "font-medium")}>
+                  {link.name}
+                </span>
               </Link>
             </React.Fragment>
           )
@@ -81,17 +77,18 @@ export function MobileNav({ variant = 'mitra' }: MobileNavProps) {
             key={link.name}
             to={link.path}
             className={cn(
-              "flex flex-col items-center justify-center py-1",
-              isProfile 
-                ? (isActive ? "text-emerald-700 dark:text-emerald-400 relative after:content-[''] after:w-1 after:h-1 after:bg-emerald-700 after:rounded-full after:mt-1" : "text-gray-400 dark:text-slate-500")
-                : (isActive ? "text-primary gap-1" : "text-zinc-400 gap-1")
+              "flex flex-col items-center justify-center py-1 transition-all cursor-pointer",
+              isActive ? "text-[#00A36C] scale-105" : "text-zinc-400 hover:text-zinc-600 dark:text-zinc-500"
             )}
           >
-            <link.icon className="w-6 h-6" />
-            <span className={cn("font-epilogue text-[10px] mt-1", isProfile ? "font-medium" : (isActive ? "font-bold" : ""))}>{link.name}</span>
+            <link.icon className="w-5 h-5" />
+            <span className={cn("font-epilogue text-[10px] mt-1 tracking-tight", isActive ? "font-bold" : "font-medium")}>
+              {link.name}
+            </span>
           </Link>
         )
       })}
     </nav>
   )
 }
+

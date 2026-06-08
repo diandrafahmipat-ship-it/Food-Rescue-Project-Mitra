@@ -15,7 +15,9 @@ import {
   ShoppingBag,
   Ticket,
   Store,
-  Wallet
+  Wallet,
+  User,
+  Bell
 } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { cn } from '@/lib/utils'
@@ -32,17 +34,15 @@ export function Sidebar({ variant = 'mitra' }: SidebarProps) {
 
   const mitraLinks = [
     { name: 'Dasbor', icon: LayoutDashboard, path: '/dashboard/mitra' },
-    { name: 'Inventaris', icon: Package, path: '/dashboard/mitra/inventory' },
+    { name: 'Makanan', icon: ShoppingBag, path: '/dashboard/mitra/food' },
     { name: 'Analitik', icon: LineChart, path: '/dashboard/mitra/analytics' },
     { name: 'Riwayat', icon: History, path: '/dashboard/mitra/history' },
-    { name: 'Makanan', icon: ShoppingBag, path: '/dashboard/mitra/food' },
     { name: 'Kupon', icon: Ticket, path: '/dashboard/mitra/coupons' },
   ]
 
   const profileLinks = [
-    { name: 'Profil', icon: LayoutDashboard, path: '/dashboard/profile' },
+    { name: 'Profil Pengguna', icon: User, path: '/dashboard/profile' },
     { name: 'Profil Toko', icon: Store, path: '/dashboard/profile/store' },
-    { name: 'Lokasi', icon: MapPin, path: '/dashboard/profile/addresses' },
     { name: 'Dompet', icon: Wallet, path: '/dashboard/profile/wallet' },
     { name: 'Pengaturan', icon: Settings, path: '/dashboard/profile/settings' },
   ]
@@ -75,7 +75,7 @@ export function Sidebar({ variant = 'mitra' }: SidebarProps) {
         </div>
       )}
 
-      <nav className={cn("flex-1 space-y-1", isProfile ? "space-y-1" : "")}>
+      <nav className="flex-1 space-y-1">
         {activeLinks.map((link) => {
           const isActive = path === link.path
           return (
@@ -83,10 +83,10 @@ export function Sidebar({ variant = 'mitra' }: SidebarProps) {
               key={link.name} 
               to={link.path}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200",
+                "flex items-center gap-3 pl-3 pr-4 py-2.5 rounded-r-xl transition-all duration-200 border-l-[4px]",
                 isActive 
-                  ? "bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 font-bold"
-                  : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:text-emerald-700 dark:hover:text-emerald-300"
+                  ? "bg-[#E6F4EA] border-[#00A36C] text-[#00A36C] font-semibold"
+                  : "border-transparent text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:text-[#00A36C] hover:border-l-zinc-300"
               )}
             >
               <link.icon className="w-5 h-5" /> {link.name}

@@ -1,6 +1,7 @@
 import { Edit2, BadgeCheck } from 'lucide-react'
 import { motion } from 'motion/react'
 import { fadeUp } from '@/lib/motion'
+import { Link } from 'react-router-dom'
 
 export function PersonalInfo() {
   return (
@@ -8,12 +9,12 @@ export function PersonalInfo() {
       <div className="flex justify-between items-start mb-8">
         <div>
           <h2 className="font-h3 text-primary mb-1 text-2xl">Informasi Pribadi</h2>
-          <p className="text-caption text-gray-400">Perbarui detail Anda untuk pengalaman yang lebih baik</p>
+          <p className="text-caption text-gray-400">Kelola detail profil Anda di halaman pengaturan</p>
         </div>
-        <button className="flex items-center gap-2 text-primary hover:bg-emerald-50 px-4 py-2 rounded-lg transition-colors font-label-md border border-primary/20">
+        <Link to="/dashboard/profile/settings" className="flex items-center gap-2 text-[#00A36C] hover:bg-emerald-50 px-4 py-2 rounded-lg transition-colors font-label-md border border-[#00A36C]/20">
           <Edit2 className="w-4 h-4" />
           Edit Profil
-        </button>
+        </Link>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <div className="space-y-4">

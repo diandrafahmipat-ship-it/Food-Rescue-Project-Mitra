@@ -4,7 +4,7 @@ import { fadeUp } from '@/lib/motion'
 
 export function Badges() {
   return (
-    <motion.section variants={fadeUp} className="md:col-span-12 bg-white dark:bg-slate-900 rounded-[1rem] p-8 shadow-level-1 border border-gray-100">
+    <motion.section variants={fadeUp} className="md:col-span-7 lg:col-span-8 bg-white dark:bg-slate-900 rounded-[1rem] p-8 shadow-level-1 border border-gray-100">
       <div className="flex justify-between items-center mb-6">
         <h2 className="font-h3 text-primary text-2xl">Lencana Diperoleh</h2>
         <span className="text-caption text-primary font-bold cursor-pointer hover:underline">Lihat Semua</span>

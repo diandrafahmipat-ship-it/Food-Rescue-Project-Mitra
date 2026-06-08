@@ -131,10 +131,10 @@ const HomePage = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { id: '1', name: 'Green Bean Cafe', dist: '0.8 mi', price: '$4.99', type: 'Surprise Bag', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2694&auto=format&fit=crop', verified: true },
-              { id: '2', name: 'Artisan Bakehouse', dist: '1.2 mi', price: '$3.50', type: 'Pastry Box', img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2672&auto=format&fit=crop', discount: 'Discount' },
-              { id: '3', name: 'City Fresh Grocers', dist: '2.5 mi', price: '$5.99', type: 'Produce Bag', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2574&auto=format&fit=crop' },
-              { id: '4', name: 'Mama\'s Kitchen', dist: '3.1 mi', price: '$6.50', type: 'Dinner Portion', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2574&auto=format&fit=crop' },
+              { id: '1', name: 'Warung Kopi Hijau', dist: '0,8 km', price: 'Rp 15.000', type: 'Kantong Kejutan', img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2694&auto=format&fit=crop', verified: true },
+              { id: '2', name: 'Toko Roti Gendis Sari', dist: '1,2 km', price: 'Rp 12.000', type: 'Kotak Kue Campur', img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2672&auto=format&fit=crop', discount: 'Diskon' },
+              { id: '3', name: 'Pasar Sayur Segar Purwokerto', dist: '2,5 km', price: 'Rp 20.000', type: 'Kantong Sayuran', img: 'https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2574&auto=format&fit=crop' },
+              { id: '4', name: 'Roti Bakar Sari Rasa', dist: '3,1 km', price: 'Rp 25.000', type: 'Porsi Makan Malam', img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=2574&auto=format&fit=crop' },
             ].map((partner, i) => (
               <motion.div 
                 key={i} 
@@ -143,15 +143,29 @@ const HomePage = () => {
                 className="bg-surface-container-lowest rounded-2xl p-4 shadow-level-1 border border-outline-variant/30 flex flex-col group cursor-pointer transition-all hover:shadow-level-2"
               >
                 <div className="flex justify-between items-start mb-6">
-                  <img src={partner.img} alt={partner.name} className="w-16 h-16 rounded-full object-cover border-2 border-surface-container" />
+                  <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-surface-container relative bg-zinc-100 flex-shrink-0">
+                    <img
+                      src={partner.img}
+                      alt={partner.name}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.parentNode?.querySelector('.fallback-container');
+                        if (fallback) fallback.classList.remove('hidden');
+                      }}
+                    />
+                    <div className="fallback-container hidden absolute inset-0 bg-zinc-100 flex items-center justify-center text-zinc-400">
+                      <Leaf className="w-6 h-6 text-zinc-300 animate-pulse" />
+                    </div>
+                  </div>
                   {partner.verified && (
                     <div className="bg-primary/10 text-primary-fixed-dim text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 fill-primary-container" /> Verified
+                      <ShieldCheck className="w-3 h-3 fill-primary-container" /> Terverifikasi
                     </div>
                   )}
                   {partner.discount && (
                     <div className="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-1 rounded-full">
-                      Discount
+                      Diskon
                     </div>
                   )}
                 </div>

@@ -11,14 +11,14 @@ import { cn } from '../lib/utils';
 
 const PARTNER_DATA = {
   id: 'green-bakery',
-  name: 'Green Leaf Bakery',
-  description: 'Artisanal breads and pastries made with organic ingredients. Join us in reducing food waste while enjoying fresh, high-quality baked goods.',
+  name: 'Toko Roti Gendis Sari',
+  description: 'Roti dan kue artisanal yang dibuat dengan bahan organik. Bergabunglah dengan kami untuk mengurangi limbah makanan sambil menikmati produk panggang segar berkualitas tinggi.',
   rating: 4.8,
   reviews: 1250,
-  address: '123 Eco Street, Sustainability District',
-  distance: '0.8 miles',
+  address: 'Jl. Jenderal Sudirman No. 12, Purwokerto',
+  distance: '0,8 km',
   hours: '08:00 - 19:00',
-  impact: '2,450 kg CO2 saved',
+  impact: '2.450 kg CO2 diselamatkan',
   bannerUrl: 'https://images.unsplash.com/photo-1540333563391-64551131917c?q=80&w=2670&auto=format&fit=crop',
   logoUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2672&auto=format&fit=crop',
 };
@@ -26,25 +26,25 @@ const PARTNER_DATA = {
 const ITEMS = [
   {
     id: '1',
-    title: 'Surprise Bag: Pastries',
-    store: 'Green Leaf Bakery',
-    distance: '0.8 miles',
+    title: 'Kantong Kejutan: Kue-Kuean',
+    store: 'Toko Roti Gendis Sari',
+    distance: '0,8 km',
     time: '18:30 - 19:00',
-    originalPrice: 15,
-    discountedPrice: 4.99,
+    originalPrice: 60000,
+    discountedPrice: 15000,
     rating: 4.8,
     image: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?q=80&w=2670&auto=format&fit=crop',
-    tags: ['Vegetarian', 'Organic'],
+    tags: ['Vegetarian', 'Organik'],
     itemsLeft: 3
   },
   {
     id: '2',
-    title: 'Daily Bread Bundle',
-    store: 'Green Leaf Bakery',
-    distance: '0.8 miles',
+    title: 'Paket Roti Harian',
+    store: 'Toko Roti Gendis Sari',
+    distance: '0,8 km',
     time: '18:45 - 19:15',
-    originalPrice: 12,
-    discountedPrice: 3.99,
+    originalPrice: 50000,
+    discountedPrice: 12000,
     rating: 4.9,
     image: 'https://images.unsplash.com/photo-1582211594533-268f4f1edeb9?q=80&w=2670&auto=format&fit=crop',
     tags: ['Vegan'],
@@ -58,12 +58,20 @@ const PartnerPage = () => {
   return (
     <div className="min-h-screen bg-surface pb-24">
       {/* Header Banner */}
-      <div className="relative h-[250px] md:h-[400px]">
+      <div className="relative h-[250px] md:h-[400px] bg-zinc-100">
         <img 
           src={PARTNER_DATA.bannerUrl} 
           alt={PARTNER_DATA.name}
           className="w-full h-full object-cover"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+            const fallback = e.currentTarget.parentNode?.querySelector('.fallback-container');
+            if (fallback) fallback.classList.remove('hidden');
+          }}
         />
+        <div className="fallback-container hidden absolute inset-0 bg-zinc-200 flex items-center justify-center text-zinc-400">
+          <Leaf className="w-12 h-12 text-zinc-400 animate-pulse" />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         
         <button 
@@ -95,8 +103,20 @@ const PartnerPage = () => {
             >
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                 <div className="flex items-center gap-6">
-                  <div className="w-24 h-24 rounded-3xl overflow-hidden shadow-level-1 border-4 border-surface">
-                    <img src={PARTNER_DATA.logoUrl} alt="Logo" className="w-full h-full object-cover" />
+                  <div className="w-24 h-24 rounded-3xl overflow-hidden shadow-level-1 border-4 border-surface relative bg-zinc-100 flex-shrink-0">
+                    <img
+                      src={PARTNER_DATA.logoUrl}
+                      alt="Logo"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.parentNode?.querySelector('.fallback-container');
+                        if (fallback) fallback.classList.remove('hidden');
+                      }}
+                    />
+                    <div className="fallback-container hidden absolute inset-0 bg-zinc-100 flex items-center justify-center text-zinc-400">
+                      <Leaf className="w-6 h-6 text-zinc-300" />
+                    </div>
                   </div>
                   <div>
                     <h1 className="font-display font-bold text-4xl mb-2">{PARTNER_DATA.name}</h1>
@@ -202,18 +222,26 @@ const PartnerPage = () => {
             <div className="bg-surface-container rounded-3xl p-8 border border-outline-variant space-y-6">
               <h3 className="font-h3 flex items-center gap-2">
                 <MapPin className="w-6 h-6 text-primary" />
-                Location
+                Lokasi
               </h3>
-              <div className="aspect-square bg-surface-container-high rounded-2xl overflow-hidden">
+              <div className="aspect-square bg-surface-container-high rounded-2xl overflow-hidden relative">
                 <img 
                   src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=2666&auto=format&fit=crop" 
                   alt="Map" 
                   className="w-full h-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                    const fallback = e.currentTarget.parentNode?.querySelector('.fallback-container');
+                    if (fallback) fallback.classList.remove('hidden');
+                  }}
                 />
+                <div className="fallback-container hidden absolute inset-0 bg-zinc-100 flex items-center justify-center text-zinc-400">
+                  <MapPin className="w-8 h-8 text-zinc-300" />
+                </div>
               </div>
               <p className="font-body-md text-on-surface-variant">{PARTNER_DATA.address}</p>
-              <button className="w-full py-4 text-primary border border-primary rounded-full font-title-md hover:bg-primary/5 transition-colors">
-                Get Directions
+              <button className="w-full py-4 text-primary border border-primary rounded-full font-title-md hover:bg-primary/5 transition-colors cursor-pointer">
+                Petunjuk Arah
               </button>
             </div>
           </div>
